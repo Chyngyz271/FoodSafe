@@ -1,6 +1,6 @@
 # FoodSafe — ТамакSave KG
 
-**Демо:** https://tamaksave.vercel.app · План питча: [PITCH.md](PITCH.md)
+**Демо:** https://food-safe-ruby.vercel.app · План питча: [PITCH.md](PITCH.md)
 
 Аналог Too Good To Go для Бишкека: кафе и пекарни продают излишки еды в сюрприз-боксах со скидкой 50–70%. Next.js + TypeScript + Tailwind, интерфейс на русском и кыргызском.
 
@@ -12,9 +12,7 @@ npm run dev
 На Windows в PowerShell используйте `npm.cmd install` и `npm.cmd run dev`.
 
 ## Публикация
-```bash
-npx vercel --prod
-```
+Сайт публикуется на Vercel автоматически при каждом push в ветку `main`.
 Откройте http://localhost:3000
 
 ## Сценарий демо для жюри
