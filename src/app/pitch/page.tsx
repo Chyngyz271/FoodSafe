@@ -17,8 +17,8 @@ const TEAM = {
     { name: "[Name]", role: { en: "Business & Partnerships", ru: "Бизнес и партнёрства" } },
   ],
 };
-const SITE = "https://tamaksave-bishkek.vercel.app";
-const SITE_SHORT = "tamaksave-bishkek.vercel.app";
+const SITE = "https://food-safe-ruby.vercel.app";
+const SITE_SHORT = "food-safe-ruby.vercel.app";
 const REPO = "github.com/Chyngyz271/FoodSafe";
 /* -------------------------------------------------- */
 
