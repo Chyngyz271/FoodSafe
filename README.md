@@ -1,6 +1,6 @@
 # FoodSafe — ТамакSave KG
 
-**Демо:** https://tamaksave-bishkek.vercel.app · План питча: [PITCH.md](PITCH.md)
+**Демо:** https://tamaksave-bishkek.vercel.app · **Презентация:** https://tamaksave-bishkek.vercel.app/pitch · План питча: [PITCH.md](PITCH.md)
 
 Аналог Too Good To Go для Бишкека: кафе и пекарни продают излишки еды в сюрприз-боксах со скидкой 50–70%. Next.js + TypeScript + Tailwind, интерфейс на русском и кыргызском.
 
