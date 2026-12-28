@@ -61,7 +61,6 @@ function wombat(c,t,push=0){ // смотрит вправо
   ell(c,-42,22,22,13,'rgba(230,110,90,.28)')})}
 function cube(c,s,col=['#8a5a2f','#6b4220','#4d2d13']){const h=s/2,d=s*.3;P(c,`M${-h} ${-h} h${s} v${s} h${-s}Z`,col[1]);P(c,`M${-h} ${-h} l${d} ${-d} h${s} l${-d} ${d}Z`,col[0]);P(c,`M${h} ${-h} l${d} ${-d} v${s} l${-d} ${d}Z`,col[2]);
  for(let i=0;i<5;i++)circ(c,(rnd(i+s)-.5)*s*.75,(rnd(i+9)-.5)*s*.75,s*.045,'rgba(190,145,80,.55)');P(c,`M${-h+4} ${-h+3} h${s-8}`,null,'rgba(255,220,170,.35)',4)}
-function chip(c,s,x,y,size,k,bg='#fff',fg='#14162e',max=880){if(k<=0)return;s=tr(s);c.save();c.font=`900 ${size}px M`;const w=Math.min(max,c.measureText(s).width)+size*1.1;c.translate(x,y);c.scale(k,k);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=24;c.shadowOffsetY=8;rr(c,-w/2,-size*.85,w,size*1.7,size*.85,bg);c.shadowColor='transparent';txt(c,s,0,size*.04,size,fg,{sw:0,max});c.restore()}
 
 /* ---------- сцены: t — глобальное время ---------- */
 const S=[

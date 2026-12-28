@@ -6,4 +6,4 @@
 @font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 body{margin:0;background:#000}canvas{display:block}
 </style><canvas id="c" width="1080" height="1920"></canvas>
-<script src="lib.js"></script><script src="scenes.js"></script><script src="main.js"></script>
+<script src="lib.js"></script><script>document.write('<script src="'+(location.hash.slice(1)||"scenes")+'.js"><\/script>')</script><script src="main.js"></script>

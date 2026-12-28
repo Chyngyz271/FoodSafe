@@ -27,3 +27,15 @@ node render.js tmp/silent_en.mp4 4
 ```
 
 Анимации подстраиваются под английскую речь через поля `sync` в `lines_en.json`.
+
+## Второй выпуск (`../video2/video.mp4`)
+
+```bash
+export LINES=lines2.json TIMELINE=timeline2.json SCENES=scenes2 SFX=sfx2.py
+python voice_en.py <kokoro-en-v0_19> <nemo-ctc-en> tmp
+python audio.py tmp/voice_en.wav tmp/mix2.wav
+node render.js tmp/silent2.mp4 4
+./mux.sh tmp/silent2.mp4 tmp/mix2.wav ../video2/video.mp4 "5 facts that sound fake" eng
+```
+
+Анимации и эффекты привязаны к словам через метки `cue` в `lines2.json`, поэтому при смене озвучки сдвигаются сами.

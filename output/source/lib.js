@@ -35,6 +35,9 @@ function tex(kind){if(TEX[kind])return TEX[kind];const w=1024,h=512,X=160,F=w+X,
  for(let y=0;y<h;y++)for(let x=0;x<F;x++){const u=x/16,v=y/16;let c;
   if(kind==='venus'){const q=fbm(u,v*2),n=fbm(u*.5+q*3.2,v*1.6+q*1.5),k=cl((n-.25)*1.9);
    c=k<.5?[lerp(120,214,k*2),lerp(52,128,k*2),lerp(18,48,k*2)]:[lerp(214,255,k*2-1),lerp(128,226,k*2-1),lerp(48,160,k*2-1)]}
+  else if(kind==='saturn'){const b=v/32,w2=Math.sin(b*34+Math.sin(b*13)*2.2)*.5+.5,n=fbm(u*.6,v*3)*.35,k=cl(w2*.6+n);c=[lerp(196,250,k),lerp(150,218,k),lerp(92,160,k)]}
+  else if(kind==='earth'){const n=fbm(u*.17+3,v*.17+8)*.75+fbm(u*.7,v*.7)*.25,cd=fbm(u*.5+30,v*.9+40),lat=Math.abs(v/32-.5)*2;
+   c=n>.5?[lerp(46,120,cl((n-.5)*6)),lerp(140,160,cl((n-.5)*6)),lerp(62,80,cl((n-.5)*6))]:[lerp(14,40,cl(n*2)),lerp(70,140,cl(n*2)),lerp(150,205,cl(n*2))];if(lat>.86)c=[235,245,250];const q=cl((cd-.55)*5)*.85;c=c.map(z=>lerp(z,255,q))}
   else{let k=.62+.5*(fbm(u,v)-.5);const m=fbm(u*.25+9,v*.25+3);if(m>.5)k-=cl((m-.5)*5)*.24;
    for(const [cx,cy,r] of craters){const dx=x-cx,dy=y-cy;if(Math.abs(dx)<r*1.3&&Math.abs(dy)<r*1.3){const q=Math.hypot(dx,dy)/r;if(q<1)k-=.1*(1-q*q)-(dx/r)*.12;else if(q<1.25)k+=.12*(1.25-q)*4}}
    k=cl(k)*255;c=[k,k*.98,k*.93]}
@@ -49,3 +52,4 @@ function sphere(c,kind,x,y,R,rot,lx=-.55,ly=-.45){const n=Math.min(620,Math.ceil
   const k=((v|0)*w+(u|0))*3,o=(j*n+i)*4,s=.1+1.05*Math.max(0,px*lx+py*ly+z*lz);
   im.data[o]=d[k]*s;im.data[o+1]=d[k+1]*s;im.data[o+2]=d[k+2]*s;im.data[o+3]=255*cl((1-Math.sqrt(q))*n/2)}}
  g.putImageData(im,0,0);c.drawImage(cv,x-R,y-R,2*R,2*R)}
+function chip(c,s,x,y,size,k,bg='#fff',fg='#14162e',max=880){if(k<=0)return;s=tr(s);c.save();c.font=`900 ${size}px M`;const w=Math.min(max,c.measureText(s).width)+size*1.1;c.translate(x,y);c.scale(k,k);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=24;c.shadowOffsetY=8;rr(c,-w/2,-size*.85,w,size*1.7,size*.85,bg);c.shadowColor='transparent';txt(c,s,0,size*.04,size,fg,{sw:0,max});c.restore()}

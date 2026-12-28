@@ -1,0 +1,15 @@
+{"heads":[["5 FACTS","THAT SOUND FAKE"],["FACT #2","BERRY CONFUSING"],["FACT #3","THE FLOATING PLANET"],["FACT #4","OLDER THAN AN EMPIRE"],["FACT #5","TREES VS. STARS"],["YOUR TURN:","WHICH ONE FOOLED YOU?"]],
+"music":{"bpm":112,"transpose":3,"chords":[0,2,1,3],"seed":21},
+"lines":[
+{"scene":0,"gap":0.12,"text":"This animal has three hearts!","cue":{"three":"h3"}},
+{"scene":0,"gap":0.30,"text":"Two of them pump an octopus's blood through its gills. The third feeds the rest of the body. And that blood is blue!","cue":{"Two":"two","gills.":"gills","third":"third","blue!":"blue"}},
+{"scene":1,"gap":0.45,"text":"Fact two. Bananas are berries, but strawberries are not.","cue":{"Bananas":"ban","berries,":"yes","strawberries":"str","not.":"no"}},
+{"scene":1,"gap":0.25,"text":"A true berry grows from a single ovary, with its seeds inside. Strawberries wear theirs on the outside.","cue":{"A":"true","single":"ovary","inside.":"inside","Strawberries":"wear","outside.":"outside"}},
+{"scene":2,"gap":0.45,"text":"Fact three. In theory, Saturn could float in water!","cue":{"Saturn":"sat","float":"float"}},
+{"scene":2,"gap":0.25,"text":"It's mostly hydrogen and helium, so on average it's less dense than water. You'd just need a giant bathtub.","cue":{"hydrogen":"hyd","helium,":"hel","less":"dens","giant":"tub"}},
+{"scene":3,"gap":0.45,"text":"Fact four. Oxford University is older than the Aztec Empire.","cue":{"Oxford":"ox","Aztec":"az"}},
+{"scene":3,"gap":0.25,"text":"Teaching there goes back to {1096|ten ninety six}. The Aztec capital was founded around {1325|thirteen twenty five}.","cue":{"Teaching":"line","1096.":"y1","capital":"cap","1325.":"y2"}},
+{"scene":4,"gap":0.45,"text":"And fact five. Earth has more trees than the Milky Way has stars!","cue":{"Earth":"earth","Milky":"milky"}},
+{"scene":4,"gap":0.25,"text":"About {3|three} trillion trees, versus {100|one hundred} to {400|four hundred} billion stars.","cue":{"About":"cmp","3":"tr","100":"st"}},
+{"scene":5,"gap":0.45,"text":"Which one fooled you? Tell me in the comments!","cue":{"Tell":"tell"}}
+]}

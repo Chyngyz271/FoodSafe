@@ -2,7 +2,7 @@
 import sys, json, os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
 SR=48000; TL=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/'+os.environ.get('TIMELINE','timeline.json'))); N=int(TL['duration']*SR)
-R=np.random.default_rng(7)
+MU=TL.get('music',{}); R=np.random.default_rng(MU.get('seed',7))
 bp=lambda x,lo,hi:sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),x)
 lp=lambda x,f:sosfilt(butter(2,f,fs=SR,output='sos'),x)
 hp=lambda x,f:sosfilt(butter(2,f,'high',fs=SR,output='sos'),x)
@@ -13,7 +13,8 @@ def add(b,t,x,g=1,pan=0):
     if i>=N or i<0: return
     x=x[:N-i]; b[i:i+len(x),0]+=x*g*(1-pan)**.5; b[i:i+len(x),1]+=x*g*(1+pan)**.5
 music=np.zeros((N,2)); drums=np.zeros((N,2)); fx=np.zeros((N,2))
-beat=60/104; bar=4*beat; CH=[[57,60,64,71],[53,57,60,67],[48,55,64,67],[55,59,62,69]]; BASS=[45,41,36,43]
+beat=60/MU.get('bpm',104); bar=4*beat; CH=[[57,60,64,71],[53,57,60,67],[48,55,64,67],[55,59,62,69]]; BASS=[45,41,36,43]
+CH=[[m+MU.get('transpose',0) for m in CH[i]] for i in MU.get('chords',range(4))]; BASS=[BASS[i]+MU.get('transpose',0) for i in MU.get('chords',range(4))]
 nb=int(TL['duration']/bar)+1
 for b in range(nb):
     ch=CH[b%4]; t0=b*bar; t=ts(bar+.5); env=np.minimum(1,t/.35)*np.minimum(1,(t[-1]-t)/.5)
@@ -45,11 +46,15 @@ def rise(t,d,g=.05):
 SC=TL.get('refScenes',TL['scenes'])
 whoosh(.12,.5,.36); x=ts(1.1); add(fx,.02,np.sin(2*np.pi*(42*x+10*(1-np.exp(-x*9))))*np.exp(-x*3.6),.5)
 for s in SC[1:]: whoosh(s)
-for t in(2.35,14.95,23.35,33.15,42.95): whoosh(t,.5,.16)
-for t in(SC[2]+.25,22.24): thunder(t)
-for t,m in[(3.85,72),(7.65,79),(16.6,72),(19.6,79),(22.95,84),(25.4,72),(27,79),(31.3,79),(34.7,74),(37.9,81),(44.8,74),(45.3,79),(49.5,84)]: pop(t,m)
-for i in range(5): pop(41.3+i*.23,60+i*3,.24); pop(41.85+i*.23,50,.2); pop(SC[5]+.25+i*.13,72+[0,2,4,7,9][i],.13)
-for t,d in[(3.95,1.0),(16.7,.8),(27.1,.9)]: rise(t,d)
+C=TL.get('cues')
+if C:   # второй выпуск: события привязаны к словам
+    exec(open(os.path.dirname(os.path.abspath(__file__))+'/'+os.environ['SFX']).read())
+else:
+  for t in(2.35,14.95,23.35,33.15,42.95): whoosh(t,.5,.16)
+  for t in(SC[2]+.25,22.24): thunder(t)
+  for t,m in[(3.85,72),(7.65,79),(16.6,72),(19.6,79),(22.95,84),(25.4,72),(27,79),(31.3,79),(34.7,74),(37.9,81),(44.8,74),(45.3,79),(49.5,84)]: pop(t,m)
+  for i in range(5): pop(41.3+i*.23,60+i*3,.24); pop(41.85+i*.23,50,.2); pop(SC[5]+.25+i*.13,72+[0,2,4,7,9][i],.13)
+  for t,d in[(3.95,1.0),(16.7,.8),(27.1,.9)]: rise(t,d)
 v=sf.read(sys.argv[1])[0]; v=np.pad(v,(0,max(0,N-len(v))))[:N]; v=hp(v,75)
 e=np.sqrt(lp(v**2,18).clip(1e-9)); ref=np.percentile(e[e>.01],80); g=np.where(e>ref*.5,(e/(ref*.5))**-.35,1); v=v*g
 v+=.22*hp(v,3500); v*=.17/np.sqrt((v[e>.01]**2).mean())

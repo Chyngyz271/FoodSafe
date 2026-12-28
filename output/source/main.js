@@ -5,14 +5,14 @@ const HEAD_EN=[['5 FACTS','YOU DIDN’T KNOW'],['FACT #2','CLEOPATRA & THE MOON'
 let HEAD=[['5 ФАКТОВ,','О КОТОРЫХ ТЫ НЕ ЗНАЛ'],['ФАКТ №2','КЛЕОПАТРА И ЛУНА'],['ФАКТ №3','ЖАРЧЕ СОЛНЦА'],['ФАКТ №4','СУТКИ ДЛИННЕЕ ГОДА'],['ФАКТ №5','КУБИЧЕСКИЙ СЕКРЕТ'],['А ТЕПЕРЬ ТЫ:','КАКОЙ ФАКТ УДИВИЛ?']];
 const CAPY=[1330,1330,1330,1330,1330,1265];
 async function init(){
- TL=window.TIMELINE;RSC=TL.scenes;SC=TL.refScenes||RSC;if(TL.lang==='en')HEAD=HEAD_EN;await Promise.all([800,900].flatMap(w=>['Жя№','Ab0'].map(s=>document.fonts.load(w+' 50px M',s))));
+ TL=window.TIMELINE;RSC=TL.scenes;SC=TL.refScenes||RSC;if(TL.lang==='en')HEAD=HEAD_EN;if(TL.heads)HEAD=TL.heads;await Promise.all([800,900].flatMap(w=>['Жя№','Ab0'].map(s=>document.fonts.load(w+' 50px M',s))));
  const end=w=>/[.,!?:—]$/.test(w.w),cost=g=>{const n=g.reduce((s,w)=>s+w.w.length+1,-1),l=g.at(-1);return n*n+(n>24?1e6:0)+350+(!end(l)&&(l.w.length<=3||/\d/.test(l.w))?400:0)};
  for(const l of TL.lines){let seg=[];const flush=()=>{const n=seg.length,best=[0],from=[0];for(let j=1;j<=n;j++){best[j]=1e12;for(let i=0;i<j;i++){const c=best[i]+cost(seg.slice(i,j));if(c<best[j]){best[j]=c;from[j]=i}}}
    const out=[];for(let j=n;j>0;j=from[j])out.unshift(seg.slice(from[j],j));for(const g of out)GROUPS.push({s:l.scene,w:g,t:g[0].t});seg=[]};
   for(const w of l.words){seg.push(w);if(end(w)&&seg.length>1)flush()}if(seg.length)flush();GROUPS.at(-1).e=l.end+.22}
  GROUPS[0].t=0;GROUPS.at(-1).e=TL.duration+1;
  GROUPS.forEach((g,i)=>g.e=Math.min(g.e??1e9,GROUPS[i+1]?GROUPS[i+1].t-.02:1e9));
- tex('venus');tex('moon');return TL.duration}
+ for(const k of window.TEXTURES||['venus','moon'])tex(k);return TL.duration}
 /* раскладка субтитра: до двух строк, ширина не больше 900 */
 function capLayout(g){const show=g.w.map(w=>w.w.replace(/\.$/,'').replace(/ (\d)/g,'\u00a0$1').toUpperCase());let size=96;ctx.save();
  for(;;size-=2){ctx.font=`900 ${size}px M`;const sp=size*.27,ws=show.map(s=>ctx.measureText(s).width),sum=(a,b)=>ws.slice(a,b).reduce((x,y)=>x+y,0)+sp*(b-a-1);let lines=[[0,ws.length]];
