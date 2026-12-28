@@ -14,7 +14,13 @@ function circ(c,x,y,r,f){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=f;c.fill()
 function ell(c,x,y,a,b,f,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fillStyle=f;c.fill()}
 function rr(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
 /* текст с обводкой, автоматически ужимается до max */
-function txt(c,s,x,y,size,col='#fff',o={}){const {max=940,w=900,st='rgba(8,10,30,.85)',sw=.16,al='center',k=1,a=1}=o;
+/* перевод надписей в кадре */
+const EN={'Солнце':'Sun','Молния':'Lightning','Вокруг оси':'Spin','Вокруг Солнца':'Orbit around the Sun','СУТКИ > ГОД':'DAY > YEAR','жёсткие участки':'stiff sections','мягкие участки':'soft sections','Акулы':'Sharks','Клеопатра':'Cleopatra','Венера':'Venus','Вомбат':'Wombat','Больше всего: факт №…':'Definitely fact #…','≈ 5 500 °C':'≈ 10,000 °F'};
+const comma=s=>(+s.replace(/\D/g,'')).toString().replace(/\B(?=(\d{3})+$)/g,',');
+function tr(s){if(!window.TIMELINE||TIMELINE.lang!=='en'||!/[А-Яа-яё]|°C/.test(s))return s;const k=s.replace(/\u00a0/g,' ');if(EN[k])return EN[k];
+ return k.replace('Акулы:','Sharks:').replace('Деревья:','Trees:').replace('млн лет','M years').replace(/([\d ]+) лет/,(m,n)=>' '+comma(n)+' years').replace(/([\d ]+) (дней|дня|дн\.)/,(m,n)=>comma(n)+' days')
+  .replace(/≈ ([\d ]+) °C/,(m,n)=>'≈ '+comma(String(Math.round(+n.replace(/ /g,'')/28*50/100)*100))+' °F').replace(/  +/g,' ')}
+function txt(c,s,x,y,size,col='#fff',o={}){s=tr(s);const {max=940,w=900,st='rgba(8,10,30,.85)',sw=.16,al='center',k=1,a=1}=o;
  if(k<=0||a<=0)return;c.save();c.globalAlpha*=a;c.font=`${w} ${size}px M`;const m=c.measureText(s).width;if(m>max)size*=max/m;
  c.font=`${w} ${size}px M`;c.textAlign=al;c.textBaseline='middle';c.translate(x,y);c.scale(k,k);c.lineJoin='round';
  if(sw){c.strokeStyle=st;c.lineWidth=size*sw;c.strokeText(s,0,0)}c.fillStyle=col;c.fillText(s,0,0);c.restore()}

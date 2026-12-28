@@ -13,3 +13,17 @@ node render.js tmp/silent.mp4 4                     # кадры, 4 потока
 
 Текст меняется в `lines.json`. Моменты анимаций в `scenes.js` и `audio.py` заданы в секундах под текущую озвучку: после новой озвучки их нужно сверить.
 Проверка границ субтитров: `node render.js --stills <каталог> 0 10 20`.
+
+## Английская версия
+
+Для голоса нужен `sherpa-onnx==1.12.26` (в проверенной версии 2.x эта модель не работает) и модели `kokoro-en-v0_19`, `sherpa-onnx-nemo-ctc-en-conformer-medium` из тех же релизов.
+
+```bash
+python voice_en.py <kokoro-en-v0_19> <nemo-ctc-en> tmp
+export TIMELINE=timeline_en.json
+python audio.py tmp/voice_en.wav tmp/mix_en.wav
+node render.js tmp/silent_en.mp4 4
+./mux.sh tmp/silent_en.mp4 tmp/mix_en.wav ../video_en.mp4 "5 facts you didn't know" eng
+```
+
+Анимации подстраиваются под английскую речь через поля `sync` в `lines_en.json`.

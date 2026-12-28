@@ -1,7 +1,7 @@
 /* eslint-disable */
 // node render.js <out.mp4> [workers]  |  node render.js --stills <dir> t1 t2 ...
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
-const FPS=30,TL=JSON.parse(fs.readFileSync(path.join(__dirname,'timeline.json')));
+const FPS=30,TL=JSON.parse(fs.readFileSync(path.join(__dirname,process.env.TIMELINE||'timeline.json')));
 async function open(b){const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.goto('file://'+__dirname+'/index.html');await p.evaluate(d=>{window.TIMELINE=d;return init()},TL);return p}
 const grab=(p,t,q)=>p.evaluate(([t,q])=>{render(t);return cv.toDataURL('image/jpeg',q).slice(23)},[t,q]).then(s=>Buffer.from(s,'base64'));
 (async()=>{const a=process.argv.slice(2),b=await chromium.launch({args:['--allow-file-access-from-files']});

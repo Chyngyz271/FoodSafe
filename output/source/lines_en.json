@@ -1,0 +1,13 @@
+[
+{"scene":0,"gap":0.12,"text":"Sharks are older than trees!"},
+{"scene":0,"gap":0.30,"text":"The oldest traces of sharks go back about {450|four hundred fifty} million years. The first trees? Only about {390|three hundred ninety}.","sync":{"The":2.04,"450":4.0,"trees?":6.6,"390.":7.84}},
+{"scene":1,"gap":0.45,"text":"Fact two. Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.","sync":{"Cleopatra":10.39,"Moon":11.9,"Pyramid.":14.27}},
+{"scene":1,"gap":0.25,"text":"The pyramid came nearly {2,500|twenty five hundred} years before her. The Moon landing, about {2,000|two thousand} years after.","sync":{"The":15.12,"2,500":16.8,"Moon":18.5,"2,000":20.0}},
+{"scene":2,"gap":0.45,"text":"Fact three. Lightning is {5|five} times hotter than the surface of the Sun!","sync":{"Lightning":22.24,"5":22.85,"Sun!":24.5}},
+{"scene":2,"gap":0.25,"text":"It can heat the air to about {50,000|fifty thousand} degrees Fahrenheit.","sync":{"It":25.34,"50,000":27.14}},
+{"scene":3,"gap":0.45,"text":"Fact four. On Venus, a day is longer than a year.","sync":{"Venus,":30.89,"longer":31.6}},
+{"scene":3,"gap":0.25,"text":"One spin on its axis takes {243|two hundred forty three} Earth days. One trip around the Sun? Just {225|two hundred twenty five}.","sync":{"One":33.02,"243":34.7,"trip":36.6,"225.":37.9}},
+{"scene":4,"gap":0.45,"text":"And fact five. Wombats poop cubes!","sync":{"Wombats":40.68,"cubes!":41.5}},
+{"scene":4,"gap":0.28,"text":"Their intestines shape the corners, because the walls contract unevenly.","sync":{"Their":42.82,"walls":44.86}},
+{"scene":5,"gap":0.45,"text":"Which fact surprised you the most? Tell me in the comments!","sync":{"surprised":48.0,"Tell":49.61}}
+]

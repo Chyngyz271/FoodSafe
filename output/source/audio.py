@@ -1,7 +1,7 @@
 """Оригинальная музыка и эффекты (чистый синтез) + сведение. python audio.py <voice.wav> <mix.wav>"""
 import sys, json, os, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
-SR=48000; TL=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/timeline.json')); N=int(TL['duration']*SR)
+SR=48000; TL=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/'+os.environ.get('TIMELINE','timeline.json'))); N=int(TL['duration']*SR)
 R=np.random.default_rng(7)
 bp=lambda x,lo,hi:sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),x)
 lp=lambda x,f:sosfilt(butter(2,f,fs=SR,output='sos'),x)
@@ -31,17 +31,18 @@ for b in range(nb):
         for h in(0,.5): add(drums,t0+(q+h)*beat,hp(R.normal(size=int(.06*SR)),7500)*np.exp(-ts(.06)*70),.05 if h else .025,.2)
 ir=R.normal(size=(int(1.6*SR),2))*np.exp(-ts(1.6)*3.4)[:,None]; ir/=np.sqrt((ir**2).sum(0))
 music=music+.22*np.stack([fftconvolve(music[:,c],ir[:,c])[:N] for c in(0,1)],1)+drums
+WP=np.array(TL.get('warp',[[0,0],[1e3,1e3]])); U=lambda t:float(np.interp(t,WP[:,1],WP[:,0]))  # шкала анимаций -> реальное время
 def whoosh(t,d=.6,g=.32):
-    n=int(d*SR); x=R.normal(size=n); e=np.sin(np.pi*np.linspace(0,1,n))**2; y=np.zeros(n)
+    t=U(t); n=int(d*SR); x=R.normal(size=n); e=np.sin(np.pi*np.linspace(0,1,n))**2; y=np.zeros(n)
     for i,(a,b) in enumerate([(300,900),(900,2500),(2500,7000)]): y+=bp(x,a,b)*np.exp(-((np.linspace(0,1,n)-(.3+.2*i))/.22)**2)
     add(fx,t-d/2,y*e,g)
 def pop(t,m=76,g=.16):
-    x=ts(.16); add(fx,t,np.sin(2*np.pi*(f(m)*x+18*(1-np.exp(-x*45))))*np.exp(-x*30),g)
+    x=ts(.16); add(fx,U(t),np.sin(2*np.pi*(f(m)*x+18*(1-np.exp(-x*45))))*np.exp(-x*30),g)
 def thunder(t,g=.5):
-    x=ts(2.4); n=R.normal(size=len(x)); add(fx,t,hp(n,1500)*np.exp(-x*22)*.35+lp(n,170)*3.2*np.exp(-x*2.1)*(1+.5*np.sin(x*17)),g*.55)
+    x=ts(2.4); n=R.normal(size=len(x)); add(fx,U(t),hp(n,1500)*np.exp(-x*22)*.35+lp(n,170)*3.2*np.exp(-x*2.1)*(1+.5*np.sin(x*17)),g*.55)
 def rise(t,d,g=.05):
-    x=ts(d); add(fx,t,np.sin(2*np.pi*(380*x+260*x*x/d))*np.sin(np.pi*x/d)*.8,g)
-SC=TL['scenes']
+    x=ts(d); add(fx,U(t),np.sin(2*np.pi*(380*x+260*x*x/d))*np.sin(np.pi*x/d)*.8,g)
+SC=TL.get('refScenes',TL['scenes'])
 whoosh(.12,.5,.36); x=ts(1.1); add(fx,.02,np.sin(2*np.pi*(42*x+10*(1-np.exp(-x*9))))*np.exp(-x*3.6),.5)
 for s in SC[1:]: whoosh(s)
 for t in(2.35,14.95,23.35,33.15,42.95): whoosh(t,.5,.16)

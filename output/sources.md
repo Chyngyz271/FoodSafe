@@ -38,6 +38,7 @@
 | Музыка и звуковые эффекты | Синтезированы кодом `source/audio.py`, без сэмплов | Оригинальные, сторонних прав нет |
 | Графика и анимация | Нарисованы кодом `source/scenes.js` | Оригинальные |
 | Озвучка | [Piper](https://github.com/OHF-Voice/piper1-gpl), голос `ru_RU-denis-medium` | Набор данных голоса CC0; модель дообучена от голоса lessac |
+| Озвучка (англ.) | Kokoro v0.19, голос `am_michael` | Apache 2.0 |
 | Шрифт Montserrat | [Fontsource](https://www.npmjs.com/package/@fontsource/montserrat) | SIL OFL 1.1 (`source/fonts/OFL.txt`) |
 
 Голос синтетический: если площадка просит отметить контент, созданный с помощью ИИ, учтите это при публикации.
