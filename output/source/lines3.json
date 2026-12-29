@@ -1,0 +1,15 @@
+{"heads":[["5 FACTS","ABOUT YOUR BODY"],["FACT #2","THE MISSING BONES"],["FACT #3","THE SHRINKING YOU"],["FACT #4","THE BREATHING EYE"],["FACT #5","YOU ARE A CROWD"],["YOUR TURN:","WHICH ONE IS WILDEST?"]],
+"music":{"bpm":98,"transpose":-2,"chords":[1,3,0,2],"seed":33},
+"lines":[
+{"scene":0,"gap":0.12,"text":"Your body glows in the dark!","cue":{"glows":"glow"}},
+{"scene":0,"gap":0.30,"text":"It gives off real, visible light. But it's about {1,000|a thousand} times too faint for your eyes to see.","cue":{"It":"real","1,000":"faint","eyes":"eyes"}},
+{"scene":1,"gap":0.45,"text":"Fact two. Babies have more bones than adults.","cue":{"Babies":"baby","adults.":"adult"}},
+{"scene":1,"gap":0.25,"text":"A newborn has up to {300|three hundred}. As you grow, many of them fuse together, leaving just {206|two hundred six}.","cue":{"A":"born","300.":"n300","fuse":"fuse","206.":"n206"}},
+{"scene":2,"gap":0.45,"text":"Fact three. You are taller in the morning!","cue":{"You":"you","taller":"tall"}},
+{"scene":2,"gap":0.25,"text":"All day, gravity squeezes the discs in your spine. By evening, you lose about {1|one} centimeter. Overnight, it comes back.","cue":{"All":"day","squeezes":"sq","evening,":"eve","1":"lose","Overnight,":"night"}},
+{"scene":3,"gap":0.45,"text":"Fact four. Part of your eye has no blood vessels.","cue":{"Part":"eye","no":"no"}},
+{"scene":3,"gap":0.25,"text":"It's the cornea, the clear window at the front. It gets most of its oxygen straight from the air.","cue":{"cornea,":"cor","clear":"clear","oxygen":"oxy"}},
+{"scene":4,"gap":0.45,"text":"And fact five. By cell count, you're about half bacteria.","cue":{"By":"by","half":"half"}},
+{"scene":4,"gap":0.25,"text":"Roughly {38|thirty eight} trillion bacteria live alongside {30|thirty} trillion human cells.","cue":{"Roughly":"cmp","38":"b38","30":"h30"}},
+{"scene":5,"gap":0.45,"text":"Which one is the wildest? Tell me in the comments!","cue":{"Tell":"tell"}}
+]}
