@@ -1,0 +1,15 @@
+{"heads":[["5 SPACE FACTS","THAT SOUND LIKE SCI-FI"],["FACT #2","THE BLUE SUNSET"],["FACT #3","FOOTPRINTS THAT STAY"],["FACT #4","16 SUNRISES A DAY"],["FACT #5","THE HEAVIEST CUBE"],["YOUR TURN:","WHICH ONE BLEW YOUR MIND?"]],
+"music":{"bpm":100,"transpose":-3,"chords":[0,3,1,2],"seed":55},
+"lines":[
+{"scene":0,"gap":0.12,"text":"On this planet, it may rain diamonds!","cue":{"rain":"rain"}},
+{"scene":0,"gap":0.30,"text":"Deep inside Neptune, crushing pressure could squeeze carbon into diamonds that sink like rain. In the lab, lasers made tiny ones out of plastic.","cue":{"Deep":"deep","crushing":"crush","diamonds":"dia","sink":"sink","lab,":"lab","lasers":"laser","tiny":"tinyd"}},
+{"scene":1,"gap":0.45,"text":"Fact two. On Mars, the sunset looks blue.","cue":{"Mars,":"mars","blue.":"blue"}},
+{"scene":1,"gap":0.25,"text":"Fine dust in the air lets blue light through better, so the sky around the Sun glows blue.","cue":{"Fine":"dust","blue":"bl","sky":"sky"}},
+{"scene":2,"gap":0.45,"text":"Fact three. Footprints on the Moon could last for tens of thousands of years.","cue":{"Footprints":"foot","tens":"mil"}},
+{"scene":2,"gap":0.25,"text":"There is no wind and no rain to wipe them away. Only tiny space rocks slowly wear them down.","cue":{"wind":"wind","rain":"norain","tiny":"rocks"}},
+{"scene":3,"gap":0.45,"text":"Fact four. Astronauts can see {16|sixteen} sunrises a day.","cue":{"Astronauts":"astro","16":"s16"}},
+{"scene":3,"gap":0.25,"text":"The space station circles the Earth about every {90|ninety} minutes. Sunrise, sunset, and repeat!","cue":{"The":"iss","90":"m90","Sunrise,":"up","sunset,":"down","repeat!":"rep"}},
+{"scene":4,"gap":0.45,"text":"And fact five. One sugar cube of a neutron star would weigh about a billion tons!","cue":{"One":"cube","neutron":"ns","billion":"bil"}},
+{"scene":4,"gap":0.25,"text":"That's about as much as a mountain.","cue":{"That's":"cmp","mountain.":"ev"}},
+{"scene":5,"gap":0.45,"text":"Which one blew your mind? Tell me in the comments!","cue":{"Tell":"tell"}}
+]}

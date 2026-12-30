@@ -43,3 +43,5 @@ node render.js tmp/silent2.mp4 4
 Третий выпуск (`../video3/video.mp4`) собирается так же, с `LINES=lines3.json TIMELINE=timeline3.json SCENES=scenes3 SFX=sfx3.py`.
 
 Четвёртый выпуск (`../video4/video.mp4`): `LINES=lines4.json TIMELINE=timeline4.json SCENES=scenes4 SFX=sfx4.py`.
+
+Пятый выпуск (`../video5/video.mp4`): `LINES=lines5.json TIMELINE=timeline5.json SCENES=scenes5 SFX=sfx5.py`.
